@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+
+    <h1 class="fontss">Students List</h1>
+
+    <a href="{% url 'create-student' %}" class="btn btn-primary">Create New</a>
+
+    {% for student in students %}
+    <div class="name">
+        {{ student.name }} || {{ student.phone }} || {{ student.email}}
+        <p class="end">
+            <a href="{% url 'update-student' student.id %}" class="btn btn-success">Update</a>
+            <a href="{% url 'delete-student' student.id %}" class="btn btn-danger">Delete</a>
+        </p>
+    </div>
+    {% endfor%}
+</div>
+
+{% endblock content %}
